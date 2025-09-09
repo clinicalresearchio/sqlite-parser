@@ -638,7 +638,7 @@ expression_postfix_tail
 
 expression_like "Comparison Expression"
   = n:( expression_is_not )?
-    m:( LIKE / GLOB / REGEXP / MATCH ) o e:( expression ) o
+    m:( LIKE / GLOB / REGEXP / MATCH ) o e:( expression_postfix ) o
     x:( expression_escape )? {
     return Object.assign({
       'type': 'expression',
